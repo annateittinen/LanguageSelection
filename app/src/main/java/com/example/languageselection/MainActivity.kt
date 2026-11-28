@@ -11,7 +11,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Modifier
 import androidx.core.os.LocaleListCompat
-import com.example.languageselection.data.repository.LanguageRepositoryImpl
+import com.example.languageselection.data.repository.LanguageRepository
+//import com.example.languageselection.data.repository.LanguageRepository2
+//import com.example.languageselection.data.repository.LanguageRepositoryImpl
 import com.example.languageselection.ui.LanguageSelectionScreen
 import com.example.languageselection.ui.theme.LanguageSelectionTheme
 import com.example.languageselection.ui.viewmodel.LanguageViewModel
@@ -26,8 +28,9 @@ class MainActivity : AppCompatActivity() {
         }
 
         // Layered architecture: View layer requests ViewModel via its provider API
-        val repository = LanguageRepositoryImpl()
-        val viewModel = LanguageViewModel.provide(this, repository)
+//        val repository = LanguageRepository2() // LanguageRepositoryImpl()
+//        val viewModel = LanguageViewModel.provide(this, repository)
+        val viewModel = LanguageViewModel.provide(this, LanguageRepository())
 
         enableEdgeToEdge()
         setContent {

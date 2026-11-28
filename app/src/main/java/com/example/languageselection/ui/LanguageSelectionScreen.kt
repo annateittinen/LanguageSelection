@@ -14,31 +14,23 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.languageselection.R
 import com.example.languageselection.data.model.Language
 import com.example.languageselection.ui.viewmodel.LanguageViewModel
 
 @Composable
 fun LanguageSelectionScreen(viewModel: LanguageViewModel) {
-    val languages by viewModel.languages.collectAsState()
+    val languages by viewModel.languages.collectAsStateWithLifecycle()
     val currentLocales = AppCompatDelegate.getApplicationLocales()
     val currentLanguageCode = if (!currentLocales.isEmpty) currentLocales.get(0)?.language else "en"
 
     Log.d("LanguageSelectionScreen","In LanguageSelectionScreen; currentLanguageCode=$currentLanguageCode; languages=${languages}")
-
-    // LanguageSelectionScreen is called after MainActivity recreation due to configuration change.
-    // Need to launch a new coroutine to asynchronously call viewModel.loadLanguages()
-    //   to get the list re-ordered with the current locale as the 1st item.
-    LaunchedEffect(Unit) {
-        viewModel.loadLanguages()
-    }
 
     Column(
         modifier = Modifier
@@ -52,7 +44,8 @@ fun LanguageSelectionScreen(viewModel: LanguageViewModel) {
         )
 
         LazyColumn {
-            items(languages) { language ->
+            items(languages,
+                key= {it.code}) { language ->
                 LanguageItem(
                     language = language,
                     isSelected = language.code == currentLanguageCode

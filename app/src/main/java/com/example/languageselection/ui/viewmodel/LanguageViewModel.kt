@@ -12,6 +12,7 @@ import com.example.languageselection.data.repository.LanguageRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 class LanguageViewModel(private val repository: LanguageRepository) : ViewModel() {
@@ -20,38 +21,51 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
     val languages: StateFlow<List<Language>> = _languages.asStateFlow()
 
     init {
-        // No need to call loadLanguages() upon View construction.
-        // LanguageSelectionScreen will call the method upon re-composing due to configuration change.
-        //loadLanguages()
+        loadLanguages()
+    }
+
+    private fun loadLanguages() {
+        viewModelScope.launch {
+            val languageList = languages.value.ifEmpty {
+                Log.d(TAG, "calling repository.getAvailableLanguages()")
+                repository.getAvailableLanguages()
+            }
+
+            var ml: MutableList<Language> = languageList.toMutableList()
+            ml = reorder(ml)
+
+            // update the MutableStateFlow with the re-ordered list
+            _languages.update { ml }
+        }
     }
 
     /**
      * Get the list with the current locale re-ordered as the 1st item.
      */
-    public fun loadLanguages() {
-        viewModelScope.launch {
-            repository.getAvailableLanguages().collect {
-
-                val ml = it.toMutableList()
-
-                // re-order: place the current the system locale at the 1st item in the list
-                val currentLocales = AppCompatDelegate.getApplicationLocales()
-                val currentLanguageCode = if (!currentLocales.isEmpty) currentLocales.get(0)?.language else "en"
-                val i = it.indexOfFirst {
-                    it.code == currentLanguageCode
-                }
-                // move item from index i to position 0
-                if (i > 0) {
-                    ml.removeAt(i)
-                    ml.add(0, it[i])
-                }
-                Log.d(TAG, "ml=${ml}")
-
-                // update the MutableStateFlow with the re-ordered list
-                _languages.value = ml
-            }
-        }
-    }
+//    private fun loadLanguages() {
+//        viewModelScope.launch {
+//            repository.getAvailableLanguages().collect {
+//
+//                val ml = it.toMutableList()
+//
+//                // re-order: place the current the system locale at the 1st item in the list
+//                val currentLocales = AppCompatDelegate.getApplicationLocales()
+//                val currentLanguageCode = if (!currentLocales.isEmpty) currentLocales.get(0)?.language else "en"
+//                val i = it.indexOfFirst {
+//                    it.code == currentLanguageCode
+//                }
+//                // move item from index i to position 0
+//                if (i > 0) {
+//                    ml.removeAt(i)
+//                    ml.add(0, it[i])
+//                }
+//                Log.d(TAG, "ml=${ml}")
+//
+//                // update the MutableStateFlow with the re-ordered list
+//                _languages.value = ml
+//            }
+//        }
+//    }
 
     /**
      * Trigger the system-level configuration change per the language.
@@ -60,6 +74,24 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
     fun selectLanguage(language: Language) {
         val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags(language.code)
         AppCompatDelegate.setApplicationLocales(appLocale)
+
+        viewModelScope.launch { loadLanguages() }
+    }
+
+    private fun reorder(ml: MutableList<Language>) : MutableList<Language> {
+        // re-order: place the current the system locale at the 1st item in the list
+        val currentLocales = AppCompatDelegate.getApplicationLocales()
+        val currentLanguageCode = if (!currentLocales.isEmpty) currentLocales.get(0)?.language else "en"
+        val i = ml.indexOfFirst {
+            it.code == currentLanguageCode
+        }
+        // move item from index i to position 0
+        if (i > 0) {
+            val item = ml.removeAt(i)
+            ml.add(0, item)
+        }
+
+        return ml
     }
 
     companion object {
