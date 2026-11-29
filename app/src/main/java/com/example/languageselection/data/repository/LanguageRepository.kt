@@ -4,6 +4,9 @@ import com.example.languageselection.R
 import com.example.languageselection.data.model.Language
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.withContext
 
 //interface LanguageRepository {
@@ -23,15 +26,26 @@ import kotlinx.coroutines.withContext
 //}
 
 class LanguageRepository {
+
+    // suspend modifier is not needed.
+    // collect(...) is a suspend function, when invoked, switches to Dispatchers.IO doing the asynchronous work!
+    fun getAvailableLanguagesUsingColdFlow(): Flow<List<Language>> = flow {
+        val languages = listOf(
+            Language("en", R.string.lang_en),
+            Language("es", R.string.lang_es),
+            Language("sv", R.string.lang_sv),
+            Language("fi", R.string.lang_fi)
+        )
+        emit(languages)
+    }.flowOn(Dispatchers.IO)
+
     suspend fun getAvailableLanguages(dispatcher: CoroutineDispatcher = Dispatchers.IO):
             List<Language> = withContext(dispatcher){
-                // OK to use Dispatchers.IO; data will later be stored in room db
-
-                listOf(
-                    Language("en", R.string.lang_en),
-                    Language("es", R.string.lang_es),
-                    Language("sv", R.string.lang_sv),
-                    Language("fi", R.string.lang_fi)
+        listOf(
+            Language("en", R.string.lang_en),
+            Language("es", R.string.lang_es),
+            Language("sv", R.string.lang_sv),
+            Language("fi", R.string.lang_fi)
         )
     }
 }

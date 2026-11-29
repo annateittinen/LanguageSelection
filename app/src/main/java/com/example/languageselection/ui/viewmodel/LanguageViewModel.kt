@@ -24,48 +24,37 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
         loadLanguages()
     }
 
-    private fun loadLanguages() {
-        viewModelScope.launch {
-            val languageList = languages.value.ifEmpty {
-                Log.d(TAG, "calling repository.getAvailableLanguages()")
-                repository.getAvailableLanguages()
-            }
-
-            var ml: MutableList<Language> = languageList.toMutableList()
-            ml = reorder(ml)
-
-            // update the MutableStateFlow with the re-ordered list
-            _languages.update { ml }
-        }
-    }
-
     /**
      * Get the list with the current locale re-ordered as the 1st item.
      */
-//    private fun loadLanguages() {
-//        viewModelScope.launch {
-//            repository.getAvailableLanguages().collect {
-//
-//                val ml = it.toMutableList()
-//
-//                // re-order: place the current the system locale at the 1st item in the list
-//                val currentLocales = AppCompatDelegate.getApplicationLocales()
-//                val currentLanguageCode = if (!currentLocales.isEmpty) currentLocales.get(0)?.language else "en"
-//                val i = it.indexOfFirst {
-//                    it.code == currentLanguageCode
-//                }
-//                // move item from index i to position 0
-//                if (i > 0) {
-//                    ml.removeAt(i)
-//                    ml.add(0, it[i])
-//                }
-//                Log.d(TAG, "ml=${ml}")
-//
-//                // update the MutableStateFlow with the re-ordered list
-//                _languages.value = ml
-//            }
-//        }
-//    }
+    private fun loadLanguages() {
+        viewModelScope.launch {
+
+            if (languages.value.isEmpty()) {
+
+                Log.d(TAG, "empty")
+
+                var ml : MutableList<Language> = mutableListOf()
+
+                // option 1: use cold flow; collect(...) is a suspend function doing the asynchronous work!
+                repository.getAvailableLanguagesUsingColdFlow().collect {
+                    val languageList = it
+                    ml = reorder(languageList.toMutableList())
+                }
+
+                // option 2: use the suspend function
+//                ml = repository.getAvailableLanguages().toMutableList()
+//                ml = reorder(ml)
+
+                // update the MutableStateFlow with the re-ordered list
+                _languages.update { ml }
+
+            } else {
+                val ml = reorder(languages.value.toMutableList())
+                _languages.update { ml }
+            }
+        }
+    }
 
     /**
      * Trigger the system-level configuration change per the language.
@@ -79,6 +68,9 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
     }
 
     private fun reorder(ml: MutableList<Language>) : MutableList<Language> {
+
+        Log.d(TAG, "reorder ml=$ml")
+
         // re-order: place the current the system locale at the 1st item in the list
         val currentLocales = AppCompatDelegate.getApplicationLocales()
         val currentLanguageCode = if (!currentLocales.isEmpty) currentLocales.get(0)?.language else "en"
@@ -90,6 +82,8 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
             val item = ml.removeAt(i)
             ml.add(0, item)
         }
+        Log.d(TAG, "i=$i currentLanguageCode=$currentLanguageCode")
+
 
         return ml
     }
