@@ -34,24 +34,19 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
 
                 Log.d(TAG, "empty")
 
-                var ml : MutableList<Language> = mutableListOf()
+                var ml : List<Language> = emptyList()
 
                 // option 1: use cold flow; collect(...) is a suspend function doing the asynchronous work!
                 repository.getAvailableLanguagesUsingColdFlow().collect {
-                    val languageList = it
-                    ml = reorder(languageList.toMutableList())
+                    ml = it
                 }
 
                 // option 2: use the suspend function
-//                ml = repository.getAvailableLanguages().toMutableList()
-//                ml = reorder(ml)
+                //ml = repository.getAvailableLanguages()
 
                 // update the MutableStateFlow with the re-ordered list
                 _languages.update { ml }
 
-            } else {
-                val ml = reorder(languages.value.toMutableList())
-                _languages.update { ml }
             }
         }
     }
@@ -63,11 +58,9 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
     fun selectLanguage(language: Language) {
         val appLocale: LocaleListCompat = LocaleListCompat.forLanguageTags(language.code)
         AppCompatDelegate.setApplicationLocales(appLocale)
-
-        viewModelScope.launch { loadLanguages() }
     }
 
-    private fun reorder(ml: MutableList<Language>) : MutableList<Language> {
+    fun reorder(ml: MutableList<Language>) : MutableList<Language> {
 
         Log.d(TAG, "reorder ml=$ml")
 
