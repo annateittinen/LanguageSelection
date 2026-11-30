@@ -30,7 +30,7 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
     private fun loadLanguages() {
         viewModelScope.launch {
 
-            if (languages.value.isEmpty()) {
+            if (_languages.value.isEmpty()) {
 
                 Log.d(TAG, "empty")
 
