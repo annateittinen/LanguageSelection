@@ -32,22 +32,28 @@ Gradle Version: 9.2.1
 ## Screenshots:
 
 ### English is selected
+<img width="759" height="767" alt="LanguageSelection_en" src="https://github.com/user-attachments/assets/0b4eb1f8-b200-4a79-9470-35a9da74f3a4" />
 
-<img width="424" height="464" alt="Screenshot 2026-07-30 7 57 19 PM_english" src="https://github.com/user-attachments/assets/b6335357-1873-4c2a-bb61-25a16de024dc" />
+
+
+### Dutch is selected
+<img width="759" height="767" alt="LanguageSelection_nl" src="https://github.com/user-attachments/assets/579b39e4-6b42-4e63-b92b-54e95fa59bca" />
+
+
 
 
 ### Spanish is selected
+<img width="759" height="767" alt="LanguageSelection_es" src="https://github.com/user-attachments/assets/7fcb180b-1e4a-494f-8558-42867e4f4de4" />
 
-<img width="424" height="464" alt="Screenshot 2026-07-30 7 57 36 PM_spanish" src="https://github.com/user-attachments/assets/4069eeb4-1c2d-41e2-9e6b-086e5c1edd22" />
+
 
 
 ### Swedish is selected
+<img width="759" height="767" alt="LanguageSelection_sv" src="https://github.com/user-attachments/assets/eb546f21-d1d5-4013-9bcc-315b1fdd74b3" />
 
-<img width="424" height="464" alt="Screenshot 2026-07-30 7 57 48 PM_swedish" src="https://github.com/user-attachments/assets/3cf3a6dd-0fa9-4683-9c76-a63d1caa0872" />
+
 
 ### Finnish is selected
-
-<img width="424" height="464" alt="Screenshot 2026-07-30 7 58 02 PM_finnish" src="https://github.com/user-attachments/assets/25126fa5-dfd3-4256-b476-06ea2f9a018b" />
-
+<img width="759" height="767" alt="LanguageSelection_fi" src="https://github.com/user-attachments/assets/30d5ef9a-00b0-4dd7-b922-9206f89e7824" />
 
 
