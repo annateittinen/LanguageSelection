@@ -34,7 +34,8 @@ class LanguageRepository {
             Language("en", R.string.lang_en),
             Language("es", R.string.lang_es),
             Language("sv", R.string.lang_sv),
-            Language("fi", R.string.lang_fi)
+            Language("fi", R.string.lang_fi),
+            Language("nl", R.string.lang_nl),
         )
         emit(languages)
     }.flowOn(Dispatchers.IO)
@@ -45,7 +46,8 @@ class LanguageRepository {
             Language("en", R.string.lang_en),
             Language("es", R.string.lang_es),
             Language("sv", R.string.lang_sv),
-            Language("fi", R.string.lang_fi)
+            Language("fi", R.string.lang_fi),
+            Language("nl", R.string.lang_nl),
         )
     }
 }

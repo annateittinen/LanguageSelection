@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">LanguageSelection</string>
+    <string name="greeting">Hallo, je hebt Nederlands geselecteerd.</string>
+    <string name="lang_en">Engels</string>
+    <string name="lang_es">Spaans</string>
+    <string name="lang_sv">Zweeds</string>
+    <string name="lang_fi">Fins</string>
+    <string name="lang_nl">Nederlands</string>
+</resources>

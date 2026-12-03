@@ -33,13 +33,7 @@ fun LanguageSelectionScreen(viewModel: LanguageViewModel,
     val title = stringResource(R.string.greeting)
     val onClick: (Language) -> Unit = { viewModel.selectLanguage(it) }
 
-    Log.d("LanguageSelectionScreen","before reorder: currentLanguageCode=$currentLanguageCode; languages=${languages}")
-
     val reorderedLanguages = viewModel.reorder(languages.toMutableList())
-
-    Log.d("LanguageSelectionScreen","after reorder: currentLanguageCode=$currentLanguageCode; languages=${languages}")
-    Log.d("LanguageSelectionScreen","after reorder: currentLanguageCode=$currentLanguageCode; reorderedLanguages=${reorderedLanguages}")
-    Log.d("LanguageSelectionScreen","after reorder: title=$title")
 
     LanguageSelectionScreenContent(modifier = modifier,
         currentLanguageCode = currentLanguageCode,
@@ -77,8 +71,6 @@ fun LanguageSelectionScreenContent(modifier: Modifier = Modifier,
                 HorizontalDivider()
             }
         }
-
-        Log.d("LanguageSelectionScreen","Out LanguageSelectionScreen")
     }
 }
 

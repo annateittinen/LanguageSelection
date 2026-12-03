@@ -1,6 +1,5 @@
 package com.example.languageselection.ui.viewmodel
 
-import android.util.Log
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.ViewModel
@@ -32,8 +31,6 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
 
             if (_languages.value.isEmpty()) {
 
-                Log.d(TAG, "empty")
-
                 var ml : List<Language> = emptyList()
 
                 // option 1: use cold flow; collect(...) is a suspend function doing the asynchronous work!
@@ -62,8 +59,6 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
 
     fun reorder(ml: MutableList<Language>) : MutableList<Language> {
 
-        Log.d(TAG, "reorder ml=$ml")
-
         // re-order: place the current the system locale at the 1st item in the list
         val currentLocales = AppCompatDelegate.getApplicationLocales()
         val currentLanguageCode = if (!currentLocales.isEmpty) currentLocales.get(0)?.language else "en"
@@ -75,8 +70,6 @@ class LanguageViewModel(private val repository: LanguageRepository) : ViewModel(
             val item = ml.removeAt(i)
             ml.add(0, item)
         }
-        Log.d(TAG, "i=$i currentLanguageCode=$currentLanguageCode")
-
 
         return ml
     }
